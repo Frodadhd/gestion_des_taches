@@ -21,9 +21,18 @@ def rechercher_tache():
         if recherche.lower() in tache.lower():
             print("Tâche trouvée :", tache)
             trouve = True
-
     if trouve == False:
         print("Tâche introuvable.")
+        mot_cle = input("Mot-clé à rechercher : ").lower()
+        trouve = False
+        for i, tache in enumerate(taches):
+            if mot_cle in tache.lower():
+                print(i + 1, "-", tache)
+                trouve = True
+
+    if not trouve:
+        print("Aucune tâche trouvée.")
+        
 
 while True:
     print("\n===== GESTION DES TACHES =====")
